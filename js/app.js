@@ -87,54 +87,11 @@
     empty.hidden = list.length > 0;
   }
 
-  /* ---------- Modal ---------- */
-  function openModal(p) {
-    const c = CATEGORIES[p.category] || { name: "Produk" };
-    document.getElementById("modalImg").innerHTML = p.img
-      ? `<img src="${p.img}" alt="">`
-      : `<div class="ph ph-lg">${c.emoji}</div>`;
-    document.getElementById("modalCat").textContent = c.name;
-    document.getElementById("modalTitle").textContent = p.name;
-    document.getElementById("modalPrice").innerHTML =
-      `<span class="price-now">${rupiah(p.price)}</span>` +
-      (p.was ? `<span class="price-was">${rupiah(p.was)}</span>` : "");
-    document.getElementById("modalMeta").innerHTML =
-      (p.rating ? `<span>⭐ ${p.rating}</span>` : "") +
-      (p.reviews ? `<span>${p.reviews} ulasan</span>` : "") +
-      `<span>✓ Tersedia</span>`;
-    document.getElementById("modalDesc").textContent = p.desc || "";
-    document.getElementById("modalWa").href = waLink(p, true);
-    document.getElementById("modalShopee").href = p.shopeeLink || SHOPEE_URL;
-    document.getElementById("productModal").hidden = false;
-    document.body.style.overflow = "hidden";
-  }
-
-  function closeModal() {
-    document.getElementById("productModal").hidden = true;
-    document.body.style.overflow = "";
-  }
-
   /* ---------- Init ---------- */
   document.addEventListener("DOMContentLoaded", () => {
     renderCategories();
     renderFilters();
     renderProducts();
-
-    // klik kartu produk → modal (kecuali tombol di dalamnya)
-    document.getElementById("productGrid").addEventListener("click", e => {
-      const card = e.target.closest(".product-card");
-      if (!card) return;
-      if (e.target.closest("a")) return;
-      const idx = [...document.querySelectorAll(".product-card")].indexOf(card);
-      const list = currentFilter === "all" ? PRODUCTS : PRODUCTS.filter(p => p.category === currentFilter);
-      if (list[idx]) openModal(list[idx]);
-    });
-
-    document.getElementById("modalClose").addEventListener("click", closeModal);
-    document.getElementById("productModal").addEventListener("click", e => {
-      if (e.target.id === "productModal") closeModal();
-    });
-    document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
 
     // mobile nav
     const toggle = document.getElementById("navToggle");
