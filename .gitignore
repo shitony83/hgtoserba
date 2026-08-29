@@ -1,0 +1,39 @@
+# ===== HGTOSERBA — .gitignore =====
+# File sensitif & lokal TIDAK boleh masuk ke GitHub.
+
+# --- Kredensial & cookie (JANGAN PERNAH DI-PUSH) ---
+*.cookies
+*cookies*.txt
+*.cookie
+*.session
+*.log
+
+# --- File konfigurasi rahasia ---
+.env
+.env.*
+!.env.example
+*.secret
+*.key
+*.pem
+secrets/
+credentials*
+
+# --- File browser / otomasi ---
+*.har
+qr-login*
+screenshot*
+capture-*
+*.profraw
+
+# --- Artefak lokal / sistem ---
+.DS_Store
+Thumbs.db
+node_modules/
+*.tmp
+*.bak
+.vscode/
+.idea/
+
+# --- Build / sementara ---
+dist/
+build/
